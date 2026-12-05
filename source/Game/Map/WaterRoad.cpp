@@ -655,7 +655,7 @@ void WaterRoad::appear() {
         MR::onSwitchA(this);
     }
 
-    if (MR::isDemoPartActive("ウォーターロード成長")) {
+    if (MR::isDemoActiveRegistered(this) && MR::isDemoPartActive("ウォーターロード成長")) {
         setNerve(&NrvWaterRoad::WaterRoadNrvDemoGrowUp::sInstance);
     } else {
         setNerve(&NrvWaterRoad::WaterRoadNrvDemoStart::sInstance);
@@ -732,7 +732,7 @@ void WaterRoad::exeDemoStart() {
     MR::startLevelSound(this, "SE_OJ_LV_WATER_ROAD_APPEAR");
     MR::startAtmosphereLevelSE("SE_AT_LV_EARTHQUAKE", -1, -1);
 
-    if (MR::isDemoPartLastStep("ウォーターロード出現")) {
+    if (MR::isDemoActiveRegistered(this) && MR::isDemoPartLastStep("ウォーターロード出現")) {
         setNerve(&NrvWaterRoad::WaterRoadNrvDemoGrowUp::sInstance);
     }
 }
